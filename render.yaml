@@ -1,0 +1,23 @@
+# Render Blueprint — JKIS API (Node web service).
+# Render → New → Blueprint → select this repo. Then set DATABASE_URL in the dashboard.
+services:
+  - type: web
+    name: jkis-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false            # paste your Neon connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true    # Render generates a strong secret
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DEMO_MODE
+        value: "true"          # keeps demo OTP (123456) working; set "false" for production
+      - key: CORS_ORIGINS
+        value: ""              # empty = allow all (fine for a mobile client)
